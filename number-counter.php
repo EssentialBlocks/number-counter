@@ -168,6 +168,11 @@ function number_counter_editor_canvas_styles()
 	if (!is_admin()) {
 		return;
 	}
+	// With Essential Blocks' own counter registered, this plugin ships no editor
+	// bundle, so its icon and animation styles have nothing to serve in the canvas.
+	if (WP_Block_Type_Registry::get_instance()->is_registered('essential-blocks/number-counter')) {
+		return;
+	}
 	wp_enqueue_style('fontawesome-frontend-css');
 	wp_enqueue_style('essential-blocks-animation');
 }
