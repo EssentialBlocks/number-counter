@@ -138,8 +138,12 @@ class Number_Counter_Helper
 				'all'
 			);
 
+            // Was `countdown-editor-css`, the Countdown plugin's handle. WordPress
+            // keeps only the first registrant of a handle, so with both plugins
+            // active one of the two editor stylesheets never loaded. This name
+            // also matches the `editor_style` the block is registered with.
             wp_enqueue_style(
-                'countdown-editor-css',
+                'number-counter-editor-css',
                 NUMBER_COUNTER_BLOCK_ADMIN_URL . 'dist/modules.css',
                 array(
                     'fontawesome-frontend-css',
