@@ -2,7 +2,7 @@
 Contributors: wpdevteam, re_enter_rupok, Asif2BD, rahat89, rahatsheikhleon
 Tags:              block, blocks, counter, number counter, number, running numbers, gutenberg, gutenberg blocks
 Requires at least: 6.0
-Tested up to:      7.0
+Tested up to:      7.2
 Requires PHP:      7.4
 Stable tag:        1.2.3
 License:           GPLv3 or later
