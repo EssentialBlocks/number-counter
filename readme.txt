@@ -4,7 +4,7 @@ Tags:              block, blocks, counter, number counter, number, running numbe
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.2.4
+Stable tag:        1.2.5
 License:           GPLv3 or later
 License URI:       http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,9 @@ The service is provided by Google: [Terms of Service](https://policies.google.co
 Yes, it will work with any standard WordPress theme.
 
 == Changelog ==
+
+= 1.2.5 - 22/12/2026 =
+* Improved: Compatibility with WordPress 7.2
 
 = 1.2.4 - 22/12/2026 =
 * Fixed: Icon & animation preview in editor
