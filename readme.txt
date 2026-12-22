@@ -2,9 +2,9 @@
 Contributors: wpdevteam, re_enter_rupok, Asif2BD, rahat89, rahatsheikhleon
 Tags:              block, blocks, counter, number counter, number, running numbers, gutenberg, gutenberg blocks
 Requires at least: 6.0
-Tested up to:      7.0
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.2.3
+Stable tag:        1.2.4
 License:           GPLv3 or later
 License URI:       http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,15 @@ The service is provided by Google: [Terms of Service](https://policies.google.co
 Yes, it will work with any standard WordPress theme.
 
 == Changelog ==
+
+= 1.2.4 - 22/12/2026 =
+* Fixed: Icon & animation preview in editor
+* Fixed: Empty image markup
+* Fixed: Editor style conflict with Countdown block
+* Fixed: Editor settings conflict with other Essential Blocks plugins
+* Improved: Switch controls visibility in block settings
+* Improved: Compatibility with WordPress 7.2
+* Few minor bug fixes & improvements
 
 = 1.2.3 - 15/11/2026 =
 * Fixed: Unsaved changes issue in editor

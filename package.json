@@ -1,12 +1,13 @@
 {
 	"name": "counter",
-	"version": "1.2.3",
+	"version": "1.2.4",
 	"description": "Put spotlight in important data using Counter block for Gutenberg. Customize the designs by adding proper Animation effects with flexibility and many more!",
 	"author": "wpdevteam",
 	"license": "GPL-3.0-or-later",
 	"main": "Gruntfile.js",
 	"scripts": {
-		"build": "wp-scripts build",
+		"build": "wp-scripts build && npm run build:controls",
+		"build:controls": "cd controls && ./node_modules/.bin/wp-scripts build --config ../config/modules.webpack.config.js",
 		"format:js": "wp-scripts format-js",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
