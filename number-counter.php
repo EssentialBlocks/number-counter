@@ -2,11 +2,11 @@
 
 /**
  * Plugin Name:     Number Counter
- * Plugin URI: 		https://essential-blocks.com
+ * Plugin URI: 		https://essential-blocks.com/
  * Description:     Put spotlight in important data using Counter block for Gutenberg. Customize the designs by adding proper Animation effects with flexibility and many more!
  * Version:         1.2.5
  * Author:          WPDeveloper
- * Author URI: 		https://wpdeveloper.net
+ * Author URI: 		https://wpdeveloper.com/
  * License:         GPLv3 or later
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:     number-counter
