@@ -211,6 +211,10 @@ export default {
 		type: "string",
 	},
 
+	imageAlt: {
+		type: "string",
+	},
+
 	isMediaImgHeightAuto: {
 		type: "boolean",
 		default: true,

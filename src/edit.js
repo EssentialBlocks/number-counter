@@ -1,10 +1,8 @@
 /**
  * WordPress dependencies
  */
-import { __ } from "@wordpress/i18n";
 import { useEffect, useRef } from "@wordpress/element";
-import { useBlockProps, RichText, MediaUpload } from "@wordpress/block-editor";
-import { Button } from "@wordpress/components";
+import { useBlockProps, RichText } from "@wordpress/block-editor";
 import { select } from "@wordpress/data";
 
 /**
@@ -16,11 +14,19 @@ import Inspector from "./inspector";
 
 import Style from "./style";
 
+import { runCounter } from "./counter-helpers";
+
 const {
-    textInsideForEdit,
     duplicateBlockIdFix,
     EBDisplayIcon
 } = window.EBNumberCounterControls;
+
+// Shown until an image is picked. As an image it follows the size settings too.
+const IMAGE_PLACEHOLDER =
+    "data:image/svg+xml," +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><path fill="#e3e3e3" d="M0 0h300v200H0z"/><path fill="#1e1e1e" transform="translate(130 80) scale(2)" d="M2.25 1h15.5c.69 0 1.25.56 1.25 1.25v15.5c0 .69-.56 1.25-1.25 1.25H2.25C1.56 19 1 18.44 1 17.75V2.25C1 1.56 1.56 1 2.25 1zM17 17V3H3v14h14zM10 6c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm3 5s0-6 3-6v10c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V8c2 0 3 4 3 4s1-3 3-3 3 2 3 2z"/></svg>'
+    );
 
 const TAGS = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "div", "span"];
 const safeTag = (t, d) => (TAGS.includes(t) ? t : d);
@@ -60,7 +66,7 @@ const Edit = (props) => {
         media,
         selectedIcon,
         imageUrl,
-        imageId,
+        imageAlt,
         counterTitleLevel,
         titleLevel,
     } = attributes;
@@ -72,38 +78,22 @@ const Edit = (props) => {
             duration && Math.floor(Math.abs(duration)) > 499
                 ? Math.floor(Math.abs(duration)) - 200
                 : 300;
-        const endTarget = target ? Math.floor(Math.abs(target)) : 0;
-        let cleanStartValue =
-            startValue && Math.floor(Math.abs(startValue)) < endTarget
-                ? Math.floor(Math.abs(startValue))
-                : 0;
-        const increaseBy = ((endTarget - cleanStartValue) / time) * 53;
-        let timeoutIdInside;
+        let stopCounter;
         const timeoutId = setTimeout(() => {
-            function updateCount() {
-                cleanStartValue += increaseBy;
-                counterRef.current.innerText = textInsideForEdit(
-                    Math.floor(cleanStartValue),
-                    isShowSeparator,
-                    separator
-                );
-                if (cleanStartValue < endTarget) {
-                    timeoutIdInside = setTimeout(() => {
-                        updateCount();
-                    }, 53);
-                } else {
-                    counterRef.current.innerText = textInsideForEdit(
-                        endTarget,
-                        isShowSeparator,
-                        separator
-                    );
-                }
-            }
-            updateCount();
+            stopCounter = runCounter({
+                startValue,
+                target,
+                duration: time,
+                isShowSeparator,
+                separator,
+                onUpdate: (text) => {
+                    counterRef.current.innerText = text;
+                },
+            });
         }, 200);
         return () => {
             clearTimeout(timeoutId);
-            clearTimeout(timeoutIdInside);
+            stopCounter?.();
         };
     };
 
@@ -160,38 +150,18 @@ const Edit = (props) => {
 
                         {media === "image" ? (
                             <div className="icon-img-wrapper">
-                                <div className="eb-counter-image-wrapper">
-                                    <MediaUpload
-                                        onSelect={({ id, url }) =>
-                                            setAttributes({
-                                                imageUrl: url,
-                                                imageId: id,
-                                            })
-                                        }
-                                        type="image"
-                                        value={imageId}
-                                        render={({ open }) => {
-                                            if (!imageUrl) {
-                                                return (
-                                                    <Button
-                                                        className="eb-infobox-img-btn components-button"
-                                                        label={__(
-                                                            "Upload Image",
-                                                            "essential-blocks"
-                                                        )}
-                                                        icon="format-image"
-                                                        onClick={open}
-                                                    />
-                                                );
-                                            } else {
-                                                return (
-                                                    <img
-                                                        className="eb-counter-image"
-                                                        src={imageUrl}
-                                                    />
-                                                );
-                                            }
-                                        }}
+                                <div
+                                    className="eb-counter-image-wrapper"
+                                    style={
+                                        imageUrl
+                                            ? undefined
+                                            : { overflow: "hidden", lineHeight: 0 }
+                                    }
+                                >
+                                    <img
+                                        className="eb-counter-image"
+                                        src={imageUrl || IMAGE_PLACEHOLDER}
+                                        alt={imageAlt || ""}
                                     />
                                 </div>
                             </div>

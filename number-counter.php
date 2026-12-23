@@ -131,6 +131,14 @@ function number_counter_init()
 				wp_enqueue_style('essential-blocks-animation');
 				wp_enqueue_script('essential-blocks-counter-frontend');
 				wp_enqueue_script('essential-blocks-eb-animation');
+				// Core only loads Dashicons on the frontend for logged-in users.
+				if (
+					isset($attributes['media'], $attributes['selectedIcon'])
+					&& 'icon' === $attributes['media']
+					&& false !== strpos($attributes['selectedIcon'], 'dashicons')
+				) {
+					wp_enqueue_style('dashicons');
+				}
 				// Google fonts are derived from this block's own typography
 				// attributes, so published posts work without a re-save.
 				Counter_Font_Loader::enqueue_for_attributes($attributes);
@@ -156,7 +164,7 @@ add_action('init', 'number_counter_init', 99);
 
 /**
  * The editor canvas is an iframe, and styles enqueued on admin_enqueue_scripts stay in the
- * outer admin page. Load the icon font and animation styles through enqueue_block_assets so
+ * outer admin page. Load the icon fonts and animation styles through enqueue_block_assets so
  * icons and the animation preview render inside the canvas. Frontend loading stays with the
  * render callback, so these are not added to every frontend page.
  */
@@ -171,6 +179,7 @@ function number_counter_editor_canvas_styles()
 		return;
 	}
 	wp_enqueue_style('fontawesome-frontend-css');
+	wp_enqueue_style('dashicons');
 	wp_enqueue_style('essential-blocks-animation');
 }
 add_action('enqueue_block_assets', 'number_counter_editor_canvas_styles');
