@@ -31,7 +31,6 @@ const {
     BackgroundControl,
     BorderShadowControl,
     GradientColorControl,
-    ImageAvatar,
     faIcons,
     EBIconPicker,
     AdvancedControls,
@@ -267,6 +266,175 @@ const Inspector = (props) => {
                                                 )}
                                             </ButtonGroup>
                                         </BaseControl>
+
+                                        {media === "icon" && (
+                                            <>
+                                                <EBIconPicker
+                                                    value={selectedIcon}
+                                                    onChange={(icon) =>
+                                                        setAttributes({
+                                                            selectedIcon: icon,
+                                                        })
+                                                    }
+                                                />
+
+                                                {selectedIcon && (
+                                                    <ResponsiveRangeController
+                                                        baseLabel={__(
+                                                            "Icon Size",
+                                                            "essential-blocks"
+                                                        )}
+                                                        controlName={
+                                                            mediaIconSize
+                                                        }
+                                                        resRequiredProps={
+                                                            resRequiredProps
+                                                        }
+                                                        min={8}
+                                                        max={200}
+                                                        step={1}
+                                                    />
+                                                )}
+                                            </>
+                                        )}
+
+                                        {media === "image" && !imageUrl && (
+                                            <MediaUpload
+                                                onSelect={({ id, url, alt }) =>
+                                                    setAttributes({
+                                                        imageUrl: url,
+                                                        imageId: id,
+                                                        imageAlt: alt,
+                                                    })
+                                                }
+                                                type="image"
+                                                value={imageId}
+                                                render={({ open }) => {
+                                                    return (
+                                                        <Button
+                                                            className="eb-background-control-inspector-panel-img-btn components-button"
+                                                            style={{ marginBottom: 8 }}
+                                                            label={__(
+                                                                "Upload Image",
+                                                                "essential-blocks"
+                                                            )}
+                                                            icon="format-image"
+                                                            onClick={open}
+                                                        />
+                                                    );
+                                                }}
+                                            />
+                                        )}
+
+                                        {media === "image" && imageUrl && (
+                                            <>
+                                                <div
+                                                    className="image-avatar"
+                                                    style={{
+                                                        position: "relative",
+                                                        backgroundImage: `url(${imageUrl})`,
+                                                    }}
+                                                >
+                                                    <Button
+                                                        icon="trash"
+                                                        label={__(
+                                                            "Remove Image",
+                                                            "essential-blocks"
+                                                        )}
+                                                        onClick={() =>
+                                                            setAttributes({
+                                                                imageUrl: null,
+                                                                imageAlt: undefined,
+                                                            })
+                                                        }
+                                                        style={{
+                                                            position: "absolute",
+                                                            top: 8,
+                                                            right: 8,
+                                                            minWidth: 32,
+                                                            width: 32,
+                                                            height: 32,
+                                                            padding: 4,
+                                                            borderRadius: 3,
+                                                            color: "#fff",
+                                                            backgroundColor: "#1e1e1e",
+                                                        }}
+                                                    />
+                                                </div>
+                                                <TextControl
+                                                    label={__(
+                                                        "Alt Text",
+                                                        "essential-blocks"
+                                                    )}
+                                                    help={__(
+                                                        "Describe the image for screen readers. Leave empty if it is decorative.",
+                                                        "essential-blocks"
+                                                    )}
+                                                    value={imageAlt || ""}
+                                                    onChange={(imageAlt) =>
+                                                        setAttributes({ imageAlt })
+                                                    }
+                                                />
+                                            </>
+                                        )}
+
+                                        {media === "image" && (
+                                            <>
+                                                <ResponsiveRangeController
+                                                    baseLabel={__(
+                                                        "Image Width",
+                                                        "essential-blocks"
+                                                    )}
+                                                    controlName={
+                                                        mediaImageWidth
+                                                    }
+                                                    resRequiredProps={
+                                                        resRequiredProps
+                                                    }
+                                                    units={sizeUnitTypes}
+                                                    min={0}
+                                                    max={500}
+                                                    step={1}
+                                                />
+                                                <ToggleControl
+                                                    label={__(
+                                                        "Auto Image Height",
+                                                        "essential-blocks"
+                                                    )}
+                                                    checked={
+                                                        isMediaImgHeightAuto
+                                                    }
+                                                    onChange={() =>
+                                                        setAttributes({
+                                                            isMediaImgHeightAuto: !isMediaImgHeightAuto,
+                                                        })
+                                                    }
+                                                />
+
+                                                {!isMediaImgHeightAuto && (
+                                                    <>
+                                                        <ResponsiveRangeController
+                                                            baseLabel={__(
+                                                                "Image Height",
+                                                                "essential-blocks"
+                                                            )}
+                                                            controlName={
+                                                                mediaImageHeight
+                                                            }
+                                                            resRequiredProps={
+                                                                resRequiredProps
+                                                            }
+                                                            units={
+                                                                imgHeightUnits
+                                                            }
+                                                            min={0}
+                                                            max={500}
+                                                            step={1}
+                                                        />
+                                                    </>
+                                                )}
+                                            </>
+                                        )}
                                     </PanelBody>
 
                                     {media !== "none" && (
@@ -513,33 +681,6 @@ const Inspector = (props) => {
                                         >
                                             {media === "icon" && (
                                                 <>
-                                                    <EBIconPicker
-                                                        value={selectedIcon}
-                                                        onChange={(icon) =>
-                                                            setAttributes({
-                                                                selectedIcon: icon,
-                                                            })
-                                                        }
-                                                    />
-
-                                                    {selectedIcon && (
-                                                        <ResponsiveRangeController
-                                                            baseLabel={__(
-                                                                "Icon Size",
-                                                                "essential-blocks"
-                                                            )}
-                                                            controlName={
-                                                                mediaIconSize
-                                                            }
-                                                            resRequiredProps={
-                                                                resRequiredProps
-                                                            }
-                                                            min={8}
-                                                            max={200}
-                                                            step={1}
-                                                        />
-                                                    )}
-
                                                     <ColorControl
                                                         label={__(
                                                             "Color",
@@ -671,118 +812,10 @@ const Inspector = (props) => {
                                                                 )}
                                                         </>
                                                     )}
+
+                                                    <Divider />
                                                 </>
                                             )}
-
-                                            {media === "image" && !imageUrl && (
-                                                <MediaUpload
-                                                    onSelect={({ id, url, alt }) =>
-                                                        setAttributes({
-                                                            imageUrl: url,
-                                                            imageId: id,
-                                                            imageAlt: alt,
-                                                        })
-                                                    }
-                                                    type="image"
-                                                    value={imageId}
-                                                    render={({ open }) => {
-                                                        return (
-                                                            <Button
-                                                                className="eb-background-control-inspector-panel-img-btn components-button"
-                                                                label={__(
-                                                                    "Upload Image",
-                                                                    "essential-blocks"
-                                                                )}
-                                                                icon="format-image"
-                                                                onClick={open}
-                                                            />
-                                                        );
-                                                    }}
-                                                />
-                                            )}
-
-                                            {media === "image" && imageUrl && (
-                                                <>
-                                                    <ImageAvatar
-                                                        imageUrl={imageUrl}
-                                                        onDeleteImage={() =>
-                                                            setAttributes({
-                                                                imageUrl: null,
-                                                                imageAlt: undefined,
-                                                            })
-                                                        }
-                                                    />
-                                                    <TextControl
-                                                        label={__(
-                                                            "Alt Text",
-                                                            "essential-blocks"
-                                                        )}
-                                                        help={__(
-                                                            "Describe the image for screen readers. Leave empty if it is decorative.",
-                                                            "essential-blocks"
-                                                        )}
-                                                        value={imageAlt || ""}
-                                                        onChange={(imageAlt) =>
-                                                            setAttributes({ imageAlt })
-                                                        }
-                                                    />
-                                                    <ResponsiveRangeController
-                                                        baseLabel={__(
-                                                            "Image Width",
-                                                            "essential-blocks"
-                                                        )}
-                                                        controlName={
-                                                            mediaImageWidth
-                                                        }
-                                                        resRequiredProps={
-                                                            resRequiredProps
-                                                        }
-                                                        units={sizeUnitTypes}
-                                                        min={0}
-                                                        max={500}
-                                                        step={1}
-                                                    />
-                                                    <ToggleControl
-                                                        label={__(
-                                                            "Auto Image Height",
-                                                            "essential-blocks"
-                                                        )}
-                                                        checked={
-                                                            isMediaImgHeightAuto
-                                                        }
-                                                        onChange={() =>
-                                                            setAttributes({
-                                                                isMediaImgHeightAuto: !isMediaImgHeightAuto,
-                                                            })
-                                                        }
-                                                    />
-
-                                                    {!isMediaImgHeightAuto && (
-                                                        <>
-                                                            <ResponsiveRangeController
-                                                                baseLabel={__(
-                                                                    "Image Height",
-                                                                    "essential-blocks"
-                                                                )}
-                                                                controlName={
-                                                                    mediaImageHeight
-                                                                }
-                                                                resRequiredProps={
-                                                                    resRequiredProps
-                                                                }
-                                                                units={
-                                                                    imgHeightUnits
-                                                                }
-                                                                min={0}
-                                                                max={500}
-                                                                step={1}
-                                                            />
-                                                        </>
-                                                    )}
-                                                </>
-                                            )}
-
-                                            <Divider />
 
                                             <ResponsiveDimensionsControl
                                                 forBorderRadius
