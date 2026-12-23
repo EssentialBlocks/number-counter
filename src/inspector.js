@@ -125,6 +125,7 @@ const Inspector = (props) => {
         iconBgGradient,
         imageUrl,
         imageId,
+        imageAlt,
         isMediaImgHeightAuto,
         counterTitleLevel,
         titleLevel,
@@ -320,8 +321,8 @@ const Inspector = (props) => {
                                                 )}
                                                 value={startValue}
                                                 type="number"
+                                                step="any"
                                                 onChange={(value) =>
-                                                    !/[\-\.]/.test(value) &&
                                                     setAttributes({
                                                         startValue: value,
                                                     })
@@ -336,8 +337,8 @@ const Inspector = (props) => {
                                                 )}
                                                 value={target}
                                                 type="number"
+                                                step="any"
                                                 onChange={(value) =>
-                                                    !/[\-\.]/.test(value) &&
                                                     setAttributes({
                                                         target: value,
                                                     })
@@ -675,10 +676,11 @@ const Inspector = (props) => {
 
                                             {media === "image" && !imageUrl && (
                                                 <MediaUpload
-                                                    onSelect={({ id, url }) =>
+                                                    onSelect={({ id, url, alt }) =>
                                                         setAttributes({
                                                             imageUrl: url,
                                                             imageId: id,
+                                                            imageAlt: alt,
                                                         })
                                                     }
                                                     type="image"
@@ -706,7 +708,22 @@ const Inspector = (props) => {
                                                         onDeleteImage={() =>
                                                             setAttributes({
                                                                 imageUrl: null,
+                                                                imageAlt: undefined,
                                                             })
+                                                        }
+                                                    />
+                                                    <TextControl
+                                                        label={__(
+                                                            "Alt Text",
+                                                            "essential-blocks"
+                                                        )}
+                                                        help={__(
+                                                            "Describe the image for screen readers. Leave empty if it is decorative.",
+                                                            "essential-blocks"
+                                                        )}
+                                                        value={imageAlt || ""}
+                                                        onChange={(imageAlt) =>
+                                                            setAttributes({ imageAlt })
                                                         }
                                                     />
                                                     <ResponsiveRangeController

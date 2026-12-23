@@ -388,6 +388,7 @@ export default function Style(props) {
                 ? `
 
 					.eb-counter-wrapper.${blockId} .icon-img-wrapper{
+						min-width: 0;
 						${mediaImgWidthUnit === "%" ? mediaImgWidthDesktop : " "}
 					}
 
@@ -396,6 +397,7 @@ export default function Style(props) {
 						${imageUrl ? mediaRadiusStylesDesktop : " "}
 
 						${mediaImgWidthUnit === "%" ? `width: 100%;` : mediaImgWidthDesktop}
+						max-width: 100%;
 						${isMediaImgHeightAuto ? `height:auto;` : mediaImgHeightDesktop}
 
 					}

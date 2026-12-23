@@ -16,8 +16,9 @@ import Inspector from "./inspector";
 
 import Style from "./style";
 
+import { runCounter } from "./counter-helpers";
+
 const {
-    textInsideForEdit,
     duplicateBlockIdFix,
     EBDisplayIcon
 } = window.EBNumberCounterControls;
@@ -61,6 +62,7 @@ const Edit = (props) => {
         selectedIcon,
         imageUrl,
         imageId,
+        imageAlt,
         counterTitleLevel,
         titleLevel,
     } = attributes;
@@ -72,38 +74,22 @@ const Edit = (props) => {
             duration && Math.floor(Math.abs(duration)) > 499
                 ? Math.floor(Math.abs(duration)) - 200
                 : 300;
-        const endTarget = target ? Math.floor(Math.abs(target)) : 0;
-        let cleanStartValue =
-            startValue && Math.floor(Math.abs(startValue)) < endTarget
-                ? Math.floor(Math.abs(startValue))
-                : 0;
-        const increaseBy = ((endTarget - cleanStartValue) / time) * 53;
-        let timeoutIdInside;
+        let stopCounter;
         const timeoutId = setTimeout(() => {
-            function updateCount() {
-                cleanStartValue += increaseBy;
-                counterRef.current.innerText = textInsideForEdit(
-                    Math.floor(cleanStartValue),
-                    isShowSeparator,
-                    separator
-                );
-                if (cleanStartValue < endTarget) {
-                    timeoutIdInside = setTimeout(() => {
-                        updateCount();
-                    }, 53);
-                } else {
-                    counterRef.current.innerText = textInsideForEdit(
-                        endTarget,
-                        isShowSeparator,
-                        separator
-                    );
-                }
-            }
-            updateCount();
+            stopCounter = runCounter({
+                startValue,
+                target,
+                duration: time,
+                isShowSeparator,
+                separator,
+                onUpdate: (text) => {
+                    counterRef.current.innerText = text;
+                },
+            });
         }, 200);
         return () => {
             clearTimeout(timeoutId);
-            clearTimeout(timeoutIdInside);
+            stopCounter?.();
         };
     };
 
@@ -162,10 +148,11 @@ const Edit = (props) => {
                             <div className="icon-img-wrapper">
                                 <div className="eb-counter-image-wrapper">
                                     <MediaUpload
-                                        onSelect={({ id, url }) =>
+                                        onSelect={({ id, url, alt }) =>
                                             setAttributes({
                                                 imageUrl: url,
                                                 imageId: id,
+                                                imageAlt: alt,
                                             })
                                         }
                                         type="image"
@@ -188,6 +175,7 @@ const Edit = (props) => {
                                                     <img
                                                         className="eb-counter-image"
                                                         src={imageUrl}
+                                                        alt={imageAlt || ""}
                                                     />
                                                 );
                                             }
