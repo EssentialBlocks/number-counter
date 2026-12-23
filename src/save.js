@@ -7,13 +7,19 @@ const { EBDisplayIcon } = window.EBNumberCounterControls;
 /**
  * Internal dependencies
  */
+import { cleanNumber } from "./counter-helpers";
 
 const TAGS = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "div", "span"];
 const safeTag = (t, d) => (TAGS.includes(t) ? t : d);
 
+export const legacyNumber = (value) =>
+    value ? Math.floor(Math.abs(value)) : 0;
+
 // keepEmptyImage reproduces the 1.2.1 markup, which printed <img src=""> before an image
 // was picked, so the deprecation in deprecated.js can still validate those blocks.
-const Save = ({ attributes, keepEmptyImage = false }) => {
+// isLegacy reproduces the markup up to 1.2.5: no alt on the image, and numbers saved as
+// positive whole numbers.
+const Save = ({ attributes, keepEmptyImage = false, isLegacy = false }) => {
     const {
         // blockId attribute for making unique className and other uniqueness ⬇
         blockId,
@@ -32,12 +38,14 @@ const Save = ({ attributes, keepEmptyImage = false }) => {
         media,
         selectedIcon,
         imageUrl,
+        imageAlt,
         titleLevel,
         classHook,
     } = attributes;
 
     const CounterTitleTag = safeTag(attributes.counterTitleLevel, "h4");
     const TitleTag = safeTag(titleLevel, "h3");
+    const saveNumber = isLegacy ? legacyNumber : cleanNumber;
 
     return (
         <div {...useBlockProps.save()}>
@@ -59,6 +67,7 @@ const Save = ({ attributes, keepEmptyImage = false }) => {
                                 <img
                                     className="eb-counter-image"
                                     src={imageUrl}
+                                    alt={isLegacy ? undefined : imageAlt || ""}
                                 />
                             </div>
                         </div>
@@ -71,19 +80,9 @@ const Save = ({ attributes, keepEmptyImage = false }) => {
                             </span>
                             <span
                                 className="eb-counter eb-counter-number"
-                                data-duration={
-                                    duration
-                                        ? Math.floor(Math.abs(duration))
-                                        : 0
-                                }
-                                data-startValue={
-                                    startValue
-                                        ? Math.floor(Math.abs(startValue))
-                                        : 0
-                                }
-                                data-target={
-                                    target ? Math.floor(Math.abs(target)) : 0
-                                }
+                                data-duration={legacyNumber(duration)}
+                                data-startValue={saveNumber(startValue)}
+                                data-target={saveNumber(target)}
                                 data-separator={separator}
                                 data-isShowSeparator={isShowSeparator}
                             >

@@ -1,46 +1,25 @@
-"use strict";
-// converted to es5 for browser support reasons
+/**
+ * Internal dependencies
+ */
+import { runCounter } from "./counter-helpers";
 
 window.addEventListener("DOMContentLoaded", function () {
 	var counters = document.querySelectorAll(".eb-counter-wrapper  .eb-counter");
 	if (!counters) return;
 
-	// function 'textInsideFrontEnd' is for setting the innertext depending on whether separator should be shown and which separator should be shown
-	function textInsideFrontEnd(value, isShowSeparator, separator) {
-		return isShowSeparator === "true"
-			? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator)
-			: value.toString();
-	}
-
 	counters.forEach(function (counter) {
-		var target = +counter.getAttribute("data-target");
-		var duration = +counter.getAttribute("data-duration");
-		var startValue = +counter.getAttribute("data-startValue");
-		var isShowSeparator = counter.getAttribute("data-isShowSeparator");
-		var separator = counter.getAttribute("data-separator");
-
-		var x = startValue < target ? startValue : 0;
-		var increaseBy = ((target - x) / duration) * 53;
-
 		function updateCount() {
-			x += increaseBy;
-			counter.innerText = textInsideFrontEnd(
-				Math.floor(x),
-				isShowSeparator,
-				separator
-			);
-
-			if (x < target) {
-				setTimeout(function () {
-					updateCount();
-				}, 53);
-			} else {
-				counter.innerText = textInsideFrontEnd(
-					target,
-					isShowSeparator,
-					separator
-				);
-			}
+			runCounter({
+				startValue: counter.getAttribute("data-startValue"),
+				target: counter.getAttribute("data-target"),
+				duration: +counter.getAttribute("data-duration"),
+				isShowSeparator:
+					counter.getAttribute("data-isShowSeparator") === "true",
+				separator: counter.getAttribute("data-separator"),
+				onUpdate: function (text) {
+					counter.innerText = text;
+				},
+			});
 		}
 
 		if (!("IntersectionObserver" in window)) {

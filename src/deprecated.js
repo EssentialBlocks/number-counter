@@ -5,10 +5,26 @@ import { useBlockProps, RichText } from "@wordpress/block-editor";
 import { omit } from "lodash";
 
 import attributes from "./attributes";
-import Save from "./save";
+import Save, { legacyNumber } from "./save";
 // import InfoboxContainer from "./components/infobox-save";
 
+// Keep showing the number visitors saw before decimals and negatives were supported.
+const migrateNumbers = (attributes) => ({
+    ...attributes,
+    startValue: String(legacyNumber(attributes.startValue)),
+    target: String(legacyNumber(attributes.target)),
+});
+
 const deprecated = [
+    {
+        // 1.2.5: no alt on the image, numbers saved as positive whole numbers
+        attributes: { ...attributes },
+        supports: {
+            align: ["wide", "full"],
+        },
+        migrate: migrateNumbers,
+        save: (props) => <Save {...props} isLegacy />,
+    },
     {
         // 1.2.1: image media saved an empty <img> before an image was picked
         attributes: { ...attributes },
@@ -16,7 +32,8 @@ const deprecated = [
             align: ["wide", "full"],
         },
         isEligible: ({ media, imageUrl }) => media === "image" && !imageUrl,
-        save: (props) => <Save {...props} keepEmptyImage />,
+        migrate: migrateNumbers,
+        save: (props) => <Save {...props} keepEmptyImage isLegacy />,
     },
     {
         attributes: { ...attributes },
